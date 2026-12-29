@@ -23,6 +23,7 @@ $key_valor++;
 $dados_categoria = getCategoria($conexao, $dados_planos->cat_id);
 
 $url_list = $urlsite . "/" . $dados_cidade['url'] . "/assine/". $pagina ."/" . $dados_planos->url . "";
+$link_assine = assineLink($whatsapp_assine, assineMensagemPlano($dados_planos), $url_list);
 
 if (isset($dados_categoria->intro)) { 
 
@@ -36,8 +37,8 @@ if (isset($dados_categoria->intro)) {
 
 if (isset($dados_planos->download)) { 
 
-	$dados_titulo = "<a href=\"".$url_list."\" class=\"pln-li-tag\">FIBRA ÓPTICA</a><a href=\"".$url_list."\" class=\"pln-li-mega\">" . $dados_planos->download . " MB</a>";
-	$dados_vnt_download = "<a href=\"".$url_list."\" class=\"pln-li-vnt pln-li-vnt-borda\">Download até " . $dados_planos->download . " Mbps</a>";
+	$dados_titulo = "<a ".$link_assine." class=\"pln-li-tag\">FIBRA ÓPTICA</a><a ".$link_assine." class=\"pln-li-mega\">" . $dados_planos->download . " MB</a>";
+	$dados_vnt_download = "<a ".$link_assine." class=\"pln-li-vnt pln-li-vnt-borda\">Download até " . $dados_planos->download . " Mbps</a>";
  
 } else {
 	
@@ -48,7 +49,7 @@ if (isset($dados_planos->download)) {
 
 if ($dados_planos->titulo == true) { 
 
-	$dados_li_titulo = "<a href=\"".$url_list."\" class=\"pln-li-titulo\">" . $dados_planos->titulo . "</a>";
+	$dados_li_titulo = "<a ".$link_assine." class=\"pln-li-titulo\">" . $dados_planos->titulo . "</a>";
  
 } else {
 	
@@ -58,7 +59,7 @@ if ($dados_planos->titulo == true) {
 
 if ($dados_planos->valor <> 0.00) {
 
-	$dados_valor = "<a href=\"".$url_list."\" class=\"pln-li-apenas\">A PARTIR DE</a><a href=\"".$url_list."\" class=\"pln-li-valor\"><strong>R$ ". substr($dados_planos->valor, 0, -3) ."". substr(number_format($dados_planos->valor, 2, ',', '.'), -3) ."</strong>/mês</a><a href=\"".$url_list."\" class=\"pln-li-assine\">Assine já</a><a href=\"".$url_list."\" class=\"pln-li-obs\">Consulte valores e condições.</a>";
+	$dados_valor = "<a ".$link_assine." class=\"pln-li-apenas\">A PARTIR DE</a><a ".$link_assine." class=\"pln-li-valor\"><strong>R$ ". substr($dados_planos->valor, 0, -3) ."". substr(number_format($dados_planos->valor, 2, ',', '.'), -3) ."</strong>/mês</a><a ".$link_assine." class=\"pln-li-assine\">Assine já</a><a ".$link_assine." class=\"pln-li-obs\">Consulte valores e condições.</a>";
 
 } else {
 	
@@ -68,7 +69,7 @@ if ($dados_planos->valor <> 0.00) {
 										
 if ($dados_planos->vnt_11 == true) {
 
-	$dados_vnt_11 = "<a href=\"".$url_list."\"><img src=\"".$urlsite."/images/planos-app-li-5.jpg\" /></a>";
+	$dados_vnt_11 = "<a ".$link_assine."><img src=\"".$urlsite."/images/planos-app-li-5.jpg\" /></a>";
    
 } else {
 	
@@ -78,7 +79,7 @@ if ($dados_planos->vnt_11 == true) {
 										
 if ($dados_planos->vnt_10 == true) {
 
-	$dados_vnt_10 = "<a href=\"".$url_list."\"><img src=\"".$urlsite."/images/planos-app-li-4.jpg\" /></a>";
+	$dados_vnt_10 = "<a ".$link_assine."><img src=\"".$urlsite."/images/planos-app-li-4.jpg\" /></a>";
    
 } else {
 	
@@ -88,7 +89,7 @@ if ($dados_planos->vnt_10 == true) {
 
 if ($dados_planos->vnt_9 == true) {
 
-	$dados_vnt_9 = "<a href=\"".$url_list."\"><img src=\"".$urlsite."/images/planos-app-li-3.jpg\" /></a>";
+	$dados_vnt_9 = "<a ".$link_assine."><img src=\"".$urlsite."/images/planos-app-li-3.jpg\" /></a>";
    
 } else {
 	
@@ -98,7 +99,7 @@ if ($dados_planos->vnt_9 == true) {
 
 if ($dados_planos->vnt_8 == true) {
 
-	$dados_vnt_8 = "<a href=\"".$url_list."\"><img src=\"".$urlsite."/images/planos-app-li-2.jpg\" /></a>";
+	$dados_vnt_8 = "<a ".$link_assine."><img src=\"".$urlsite."/images/planos-app-li-2.jpg\" /></a>";
    
 } else {
 	
@@ -108,7 +109,7 @@ if ($dados_planos->vnt_8 == true) {
 
 if ($dados_planos->vnt_7 == true) {
 
-	$dados_vnt_7 = "<a href=\"".$url_list."\"><img src=\"".$urlsite."/images/planos-app-li-1.jpg\" /></a>";
+	$dados_vnt_7 = "<a ".$link_assine."><img src=\"".$urlsite."/images/planos-app-li-1.jpg\" /></a>";
   
 } else {
 	
@@ -118,7 +119,7 @@ if ($dados_planos->vnt_7 == true) {
 
 if ($dados_planos->vnt_6 == true) {
 
-	$dados_vnt_6 = "<a href=\"".$url_list."\" class=\"pln-li-vnt pln-li-vnt-borda\">".$dados_planos->vnt_6 ."</a>";
+	$dados_vnt_6 = "<a ".$link_assine." class=\"pln-li-vnt pln-li-vnt-borda\">".$dados_planos->vnt_6 ."</a>";
 	$dados_vnt_6_css = " pln-li-vnt-borda";
    
 } else {
@@ -130,7 +131,7 @@ if ($dados_planos->vnt_6 == true) {
 
 if ($dados_planos->vnt_5 == true) {
 
-	$dados_vnt_5 = "<a href=\"".$url_list."\" class=\"pln-li-vnt".$dados_vnt_6_css."\">".$dados_planos->vnt_5 ."</a>";
+	$dados_vnt_5 = "<a ".$link_assine." class=\"pln-li-vnt".$dados_vnt_6_css."\">".$dados_planos->vnt_5 ."</a>";
 	$dados_vnt_5_css = " pln-li-vnt-borda";
    
 } else {
@@ -142,7 +143,7 @@ if ($dados_planos->vnt_5 == true) {
 
 if ($dados_planos->vnt_4 == true) {
 
-	$dados_vnt_4 = "<a href=\"".$url_list."\" class=\"pln-li-vnt".$dados_vnt_5_css."\">".$dados_planos->vnt_4 ."</a>";
+	$dados_vnt_4 = "<a ".$link_assine." class=\"pln-li-vnt".$dados_vnt_5_css."\">".$dados_planos->vnt_4 ."</a>";
 	$dados_vnt_4_css = " pln-li-vnt-borda";
    
 } else {
@@ -154,7 +155,7 @@ if ($dados_planos->vnt_4 == true) {
 
 if ($dados_planos->vnt_3 == true) {
 
-	$dados_vnt_3 = "<a href=\"".$url_list."\" class=\"pln-li-vnt".$dados_vnt_4_css."\">".$dados_planos->vnt_3 ."</a>";
+	$dados_vnt_3 = "<a ".$link_assine." class=\"pln-li-vnt".$dados_vnt_4_css."\">".$dados_planos->vnt_3 ."</a>";
 	$dados_vnt_3_css = "";
    
 } else {
@@ -166,7 +167,7 @@ if ($dados_planos->vnt_3 == true) {
 
 if ($dados_planos->vnt_2 == true) {
 
-	$dados_vnt_2 = "<a href=\"".$url_list."\" class=\"pln-li-vnt".$dados_vnt_3_css."\">".$dados_planos->vnt_2 ."</a>";
+	$dados_vnt_2 = "<a ".$link_assine." class=\"pln-li-vnt".$dados_vnt_3_css."\">".$dados_planos->vnt_2 ."</a>";
 	$dados_vnt_2_css = " pln-li-vnt-borda";
    
 } else {
@@ -178,7 +179,7 @@ if ($dados_planos->vnt_2 == true) {
 
 if ($dados_planos->vnt_1 == true) {
 
-	$dados_vnt_1 = "<a href=\"".$url_list."\" class=\"pln-li-vnt".$dados_vnt_2_css."\">".$dados_planos->vnt_1 ."</a>";
+	$dados_vnt_1 = "<a ".$link_assine." class=\"pln-li-vnt".$dados_vnt_2_css."\">".$dados_planos->vnt_1 ."</a>";
  	$dados_vnt_2_css = " pln-li-vnt-borda";
   
 } else {
@@ -247,7 +248,7 @@ $apps = array_filter([
 if (!empty($apps)) {
 ?>
     <div class="pln-li-app-img">
-        <a href="<?= $url_list ?>" class="pln-li-app-titulo">Apps inclusos</a>
+        <a <?= $link_assine ?> class="pln-li-app-titulo">Apps inclusos</a>
         <?= implode('', $apps); ?>
     </div>
 <?php } ?><?php if($dados_valor == true) { ?>
@@ -293,6 +294,7 @@ $key_valor++;
 $dados_categoria = getCategoria($conexao, $dados_planos->cat_id);
 
 $url_list = $urlsite . "/" . $dados_cidade['url'] . "/assine/". $pagina ."/" . $dados_planos->url . "";
+$link_assine = assineLink($whatsapp_assine, assineMensagemPlano($dados_planos), $url_list);
 
 if (isset($dados_categoria->intro)) { 
 
@@ -306,8 +308,8 @@ if (isset($dados_categoria->intro)) {
 
 if ($dados_planos->download == true) { 
 
-	$dados_titulo = "<a href=\"".$url_list."\" class=\"pln-li-tag\">FIBRA ÓPTICA</a><a href=\"".$url_list."\" class=\"pln-li-mega\">" . $dados_planos->download . " MB</a>";
-	$dados_vnt_download = "<a href=\"".$url_list."\" class=\"pln-li-vnt pln-li-vnt-borda\">Download até " . $dados_planos->download . " Mbps</a>";
+	$dados_titulo = "<a ".$link_assine." class=\"pln-li-tag\">FIBRA ÓPTICA</a><a ".$link_assine." class=\"pln-li-mega\">" . $dados_planos->download . " MB</a>";
+	$dados_vnt_download = "<a ".$link_assine." class=\"pln-li-vnt pln-li-vnt-borda\">Download até " . $dados_planos->download . " Mbps</a>";
  
 } else {
 	
@@ -318,7 +320,7 @@ if ($dados_planos->download == true) {
 
 if ($dados_planos->titulo == true) { 
 
-	$dados_li_titulo = "<a href=\"".$url_list."\" class=\"pln-li-titulo\">" . $dados_planos->titulo . "</a>";
+	$dados_li_titulo = "<a ".$link_assine." class=\"pln-li-titulo\">" . $dados_planos->titulo . "</a>";
  
 } else {
 	
@@ -328,7 +330,7 @@ if ($dados_planos->titulo == true) {
 
 if ($dados_planos->valor <> 0.00) {
 
-	$dados_valor = "<a href=\"".$url_list."\" class=\"pln-li-apenas\">A PARTIR DE</a><a href=\"".$url_list."\" class=\"pln-li-valor\"><strong>R$ ". substr($dados_planos->valor, 0, -3) ."". substr(number_format($dados_planos->valor, 2, ',', '.'), -3) ."</strong>/mês</a><a href=\"".$url_list."\" class=\"pln-li-assine\">Assine já</a><a href=\"".$url_list."\" class=\"pln-li-obs\">Consulte valores e condições.</a>";
+	$dados_valor = "<a ".$link_assine." class=\"pln-li-apenas\">A PARTIR DE</a><a ".$link_assine." class=\"pln-li-valor\"><strong>R$ ". substr($dados_planos->valor, 0, -3) ."". substr(number_format($dados_planos->valor, 2, ',', '.'), -3) ."</strong>/mês</a><a ".$link_assine." class=\"pln-li-assine\">Assine já</a><a ".$link_assine." class=\"pln-li-obs\">Consulte valores e condições.</a>";
 
 } else {
 	
@@ -338,7 +340,7 @@ if ($dados_planos->valor <> 0.00) {
 										
 if ($dados_planos->vnt_11 == true) {
 
-	$dados_vnt_11 = "<a href=\"".$url_list."\"><img src=\"".$urlsite."/images/planos-app-li-5.jpg\" /></a>";
+	$dados_vnt_11 = "<a ".$link_assine."><img src=\"".$urlsite."/images/planos-app-li-5.jpg\" /></a>";
    
 } else {
 	
@@ -348,7 +350,7 @@ if ($dados_planos->vnt_11 == true) {
 										
 if ($dados_planos->vnt_10 == true) {
 
-	$dados_vnt_10 = "<a href=\"".$url_list."\"><img src=\"".$urlsite."/images/planos-app-li-4.jpg\" /></a>";
+	$dados_vnt_10 = "<a ".$link_assine."><img src=\"".$urlsite."/images/planos-app-li-4.jpg\" /></a>";
    
 } else {
 	
@@ -358,7 +360,7 @@ if ($dados_planos->vnt_10 == true) {
 
 if ($dados_planos->vnt_9 == true) {
 
-	$dados_vnt_9 = "<a href=\"".$url_list."\"><img src=\"".$urlsite."/images/planos-app-li-3.jpg\" /></a>";
+	$dados_vnt_9 = "<a ".$link_assine."><img src=\"".$urlsite."/images/planos-app-li-3.jpg\" /></a>";
    
 } else {
 	
@@ -368,7 +370,7 @@ if ($dados_planos->vnt_9 == true) {
 
 if ($dados_planos->vnt_8 == true) {
 
-	$dados_vnt_8 = "<a href=\"".$url_list."\"><img src=\"".$urlsite."/images/planos-app-li-2.jpg\" /></a>";
+	$dados_vnt_8 = "<a ".$link_assine."><img src=\"".$urlsite."/images/planos-app-li-2.jpg\" /></a>";
    
 } else {
 	
@@ -378,7 +380,7 @@ if ($dados_planos->vnt_8 == true) {
 
 if ($dados_planos->vnt_7 == true) {
 
-	$dados_vnt_7 = "<a href=\"".$url_list."\"><img src=\"".$urlsite."/images/planos-app-li-1.jpg\" /></a>";
+	$dados_vnt_7 = "<a ".$link_assine."><img src=\"".$urlsite."/images/planos-app-li-1.jpg\" /></a>";
   
 } else {
 	
@@ -388,7 +390,7 @@ if ($dados_planos->vnt_7 == true) {
 
 if ($dados_planos->vnt_6 == true) {
 
-	$dados_vnt_6 = "<a href=\"".$url_list."\" class=\"pln-li-vnt pln-li-vnt-borda\">".$dados_planos->vnt_6 ."</a>";
+	$dados_vnt_6 = "<a ".$link_assine." class=\"pln-li-vnt pln-li-vnt-borda\">".$dados_planos->vnt_6 ."</a>";
 	$dados_vnt_6_css = " pln-li-vnt-borda";
    
 } else {
@@ -400,7 +402,7 @@ if ($dados_planos->vnt_6 == true) {
 
 if ($dados_planos->vnt_5 == true) {
 
-	$dados_vnt_5 = "<a href=\"".$url_list."\" class=\"pln-li-vnt".$dados_vnt_6_css."\">".$dados_planos->vnt_5 ."</a>";
+	$dados_vnt_5 = "<a ".$link_assine." class=\"pln-li-vnt".$dados_vnt_6_css."\">".$dados_planos->vnt_5 ."</a>";
 	$dados_vnt_5_css = " pln-li-vnt-borda";
    
 } else {
@@ -412,7 +414,7 @@ if ($dados_planos->vnt_5 == true) {
 
 if ($dados_planos->vnt_4 == true) {
 
-	$dados_vnt_4 = "<a href=\"".$url_list."\" class=\"pln-li-vnt".$dados_vnt_5_css."\">".$dados_planos->vnt_4 ."</a>";
+	$dados_vnt_4 = "<a ".$link_assine." class=\"pln-li-vnt".$dados_vnt_5_css."\">".$dados_planos->vnt_4 ."</a>";
 	$dados_vnt_4_css = " pln-li-vnt-borda";
    
 } else {
@@ -424,7 +426,7 @@ if ($dados_planos->vnt_4 == true) {
 
 if ($dados_planos->vnt_3 == true) {
 
-	$dados_vnt_3 = "<a href=\"".$url_list."\" class=\"pln-li-vnt".$dados_vnt_4_css."\">".$dados_planos->vnt_3 ."</a>";
+	$dados_vnt_3 = "<a ".$link_assine." class=\"pln-li-vnt".$dados_vnt_4_css."\">".$dados_planos->vnt_3 ."</a>";
 	$dados_vnt_3_css = "";
    
 } else {
@@ -436,7 +438,7 @@ if ($dados_planos->vnt_3 == true) {
 
 if ($dados_planos->vnt_2 == true) {
 
-	$dados_vnt_2 = "<a href=\"".$url_list."\" class=\"pln-li-vnt".$dados_vnt_3_css."\">".$dados_planos->vnt_2 ."</a>";
+	$dados_vnt_2 = "<a ".$link_assine." class=\"pln-li-vnt".$dados_vnt_3_css."\">".$dados_planos->vnt_2 ."</a>";
 	$dados_vnt_2_css = " pln-li-vnt-borda";
    
 } else {
@@ -448,7 +450,7 @@ if ($dados_planos->vnt_2 == true) {
 
 if ($dados_planos->vnt_1 == true) {
 
-	$dados_vnt_1 = "<a href=\"".$url_list."\" class=\"pln-li-vnt".$dados_vnt_2_css."\">".$dados_planos->vnt_1 ."</a>";
+	$dados_vnt_1 = "<a ".$link_assine." class=\"pln-li-vnt".$dados_vnt_2_css."\">".$dados_planos->vnt_1 ."</a>";
  	$dados_vnt_2_css = " pln-li-vnt-borda";
   
 } else {
@@ -517,7 +519,7 @@ $apps = array_filter([
 if (!empty($apps)) {
 ?>
     <div class="pln-li-app-img">
-        <a href="<?= $url_list ?>" class="pln-li-app-titulo">Apps inclusos</a>
+        <a <?= $link_assine ?> class="pln-li-app-titulo">Apps inclusos</a>
         <?= implode('', $apps); ?>
     </div>
 <?php } ?><?php if($dados_valor == true) { ?>

@@ -22,8 +22,6 @@ if ($dados_rows_slides > 0 || $app_lj_tem == true) {
 	while ($dados_slides = mysqli_fetch_object($sql_slides)) {
                     
 	$key_valor++;
-
-	$url_list = $urlsite . "/" . $cidade . "/assine/";
                     
 	if ($dados_slides->foto == true && file_exists("images/".$dados_slides->foto."")) { 
                     
@@ -52,7 +50,7 @@ if ($dados_rows_slides > 0 || $app_lj_tem == true) {
                             
 								<div class="slide-content">
 									<div class="container caption">
-                                        <a href="<?php echo $url_list ?>" style="display:block;height:600px;"></a>
+                                        <a <?php echo $link_assine_geral ?> style="display:block;height:600px;"></a>
                                     </div>
 								</div>
 
@@ -120,8 +118,6 @@ if ($dados_rows_slides > 0 || $app_lj_tem == true) {
 	while ($dados_slides = mysqli_fetch_object($sql_slides)) {
                     
 	$key_valor++;
-
-	$url_list = $urlsite . "/" . $cidade . "/assine/";
                     
 	if ($dados_slides->foto == true && file_exists("images/".$dados_slides->foto."")) { 
                     
@@ -150,7 +146,7 @@ if ($dados_rows_slides > 0 || $app_lj_tem == true) {
                             
 								<div class="slide-content">
 									<div class="container caption">
-                                        <a href="<?php echo $url_list ?>" style="display:block;height:600px;"></a>
+                                        <a <?php echo $link_assine_geral ?> style="display:block;height:600px;"></a>
                                     </div>
 								</div>
 

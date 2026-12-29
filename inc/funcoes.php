@@ -256,6 +256,14 @@ if ($cidade == true) {
 
 }
 
+// Botoes "Assine": numero do WhatsApp da cidade e, na falta dele, o das Configuracoes.
+require_once __DIR__ . "/whatsapp_assine.php";
+$whatsapp_assine = whatsappNumero(isset($dados_cidade['telefone2']) ? $dados_cidade['telefone2'] : "");
+if ($whatsapp_assine === "") {
+	$whatsapp_assine = whatsappNumero($fone_2);
+}
+$link_assine_geral = assineLink($whatsapp_assine, ASSINE_MENSAGEM_GERAL, $urlsite . "/" . $cidade . "/assine/");
+
 switch($pagina)
 	{
 		case "cidade":

@@ -60,7 +60,7 @@ if ($dados_contratos->titulo == true) {
                         </div>
                             
                         <div class="row nav-flt-rdp-ul">
-                        	<a href="<?php echo $urlsite . "/" . $cidade . "/assine/" ?>" class="nav-flt-rdp-assine">Assine já</a>
+                        	<a <?php echo $link_assine_geral ?> class="nav-flt-rdp-assine">Assine já</a>
                         </div>
                     </div>
                 </div>
@@ -270,7 +270,7 @@ if ($dados_contratos->titulo == true) {
                     </div>
 				</div>
             	<div class="cl-col cl-grid-2 cbl-ul-assine">
-					<a href="<?php echo $urlsite . "/" . $cidade . "/assine/" ?>" class="cbl-li-assine">Assine agora</a>
+					<a <?php echo $link_assine_geral ?> class="cbl-li-assine">Assine agora</a>
 				</div>
 
                 </div>

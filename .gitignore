@@ -31,3 +31,7 @@ adm/img/
 cache/
 images/cache/
 *.lock
+
+# Dependencias do teste de navegador
+.github/testes/node_modules/
+.github/testes/test-results/
