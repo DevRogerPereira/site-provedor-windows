@@ -1,6 +1,7 @@
 <?php
 /**
- * Testes dos botoes "Assine ja" que abrem o WhatsApp (unitario + integracao).
+ * Testes dos botoes "Assine ja" que abrem o WhatsApp (unitario + integracao)
+ * e das paginas de campanha /oferta e /planos.
  *
  *     php .github/testes/testa.php
  *
@@ -111,6 +112,16 @@ foreach (['PC', 'MV'] as $ap) {
 
     $x = pagina($ap, ['planos' => $planos], 'cidade=divinopolis&pagina=assine');
     confere("CA-06 $ap: Canais de atendimento com o 55 no numero", 1, $x->query('//a[@class="cnt-li-1"][contains(@href,"phone=553730161212&")]')->length);
+}
+
+// ---------- paginas de campanha: /oferta usa as imagens de /planos, entao uma nao vive sem a outra ----------
+foreach (['oferta/index.html', 'planos/index.html', 'planos/politica-de-privacidade.html'] as $arq) {
+    $html = (string) @file_get_contents("$raiz/$arq");
+    preg_match_all('#img/((?:[\w-]+/)*[\w.-]+\.(?:webp|png|jpe?g|svg))#', $html, $m);
+    preg_match_all('#[\'"]([\w.-]+\.(?:webp|png|jpe?g|svg))[\'"]#', $html, $sva); // logos dos aplicativos, montados no script
+    $usadas = array_unique(array_merge($m[1], array_map(function ($n) { return "sva/$n"; }, $sva[1])));
+    confere("$arq usa imagens", true, count($usadas) >= 2);
+    confere("$arq: nenhuma imagem faltando", [], array_values(array_filter($usadas, function ($i) use ($raiz) { return !is_file("$raiz/planos/img/$i"); })));
 }
 
 echo "\n" . ($total - $falhas) . " de $total passaram\n";

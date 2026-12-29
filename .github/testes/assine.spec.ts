@@ -75,3 +75,18 @@ test('CA-06 controle: o formulario continua no ar, no pe da home e nos links ant
   }
   await expect(page.locator('#plano_id')).toHaveValue(/PLANO 800 MEGA/);
 });
+
+test('as paginas de campanha /oferta e /planos continuam no ar, com todas as imagens', async ({ page }) => {
+  // sem o Tag Manager: o teste nao pode contar como visita da campanha
+  await page.route(/googletagmanager|google-analytics|doubleclick/, (r) => r.abort());
+  for (const caminho of ['/oferta/', '/planos/']) {
+    const r = await page.goto(caminho, { waitUntil: 'load' });
+    expect(r?.status()).toBe(200);
+    await expect(page).toHaveTitle(/LinkNet/);
+    const imagens = await page.locator('img').evaluateAll((l) => [...new Set(l.map((i) => (i as HTMLImageElement).currentSrc || (i as HTMLImageElement).src))].filter((u) => u.startsWith('http')));
+    expect(imagens.length).toBeGreaterThan(5);
+    const quebradas: string[] = [];
+    for (const u of imagens) if (!(await page.request.get(u)).ok()) quebradas.push(u);
+    expect(quebradas).toEqual([]);
+  }
+});
