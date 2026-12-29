@@ -615,9 +615,13 @@
 #ini-slides .slideshow .slide .btn::before {
 	background: #fff;
 }
+/* No celular os tracos so indicam o banner atual. A area de toque deles (56x62) cobria o
+   "Assine agora" desenhado na arte: o toque trocava de banner em vez de abrir o WhatsApp.
+   Quem troca de banner sao as setas. */
 #ini-slides .slideshow .pagination {
+	pointer-events: none;
 	position: absolute;
-	bottom: 35px;
+	bottom: 15px;
 	left: 0;
 	width: 100%;
 	height: 12px;

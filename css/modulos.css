@@ -633,7 +633,9 @@
 #ini-slides .slideshow .slide .btn::before {
 	background: #fff;
 }
+/* a faixa e da largura da tela: o vao entre os tracos deixa o clique passar para o banner */
 #ini-slides .slideshow .pagination {
+	pointer-events: none;
 	position: absolute;
 	bottom: 35px;
 	left: 0;
@@ -644,6 +646,7 @@
 	text-align: center;
 }
 #ini-slides .slideshow .pagination .item {
+	pointer-events: auto;
 	display: inline-block;
 	padding: 15px 5px;
 	position: relative;
