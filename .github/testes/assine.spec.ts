@@ -127,3 +127,10 @@ test('as paginas de campanha /oferta e /planos continuam no ar, com todas as ima
     expect(quebradas).toEqual([]);
   }
 });
+
+test('a configuracao do servidor nao fica publica', async ({ page }) => {
+  const r = await page.request.get('/phpinfo.php');
+  expect(r.status()).toBe(404);
+  expect(await r.text()).not.toContain('PHP Version');
+  expect((await page.request.get('/divinopolis')).status()).toBe(200); // controle: o site em si responde
+});
