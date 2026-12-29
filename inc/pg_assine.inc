@@ -55,7 +55,7 @@
                                     </li>
 <?php if ($dados_cidade_telefone_2 == true) { ?>
                                     <li>
-                                        <a href="<?php echo "http://api.whatsapp.com/send?1=pt_BR&phone=".$dados_cidade_telefone_2_whatsapp."&text=Quero falar com a " . $tsite . "\"" ?>" target="_blank" class="cnt-li-1">WhatsApp <?php echo $tsite ?><span>Enviar mensagem</span></a>
+                                        <a href="<?php echo "http://api.whatsapp.com/send?1=pt_BR&phone=55".$dados_cidade_telefone_2_whatsapp."&text=Quero falar com a " . $tsite . "\"" ?>" target="_blank" class="cnt-li-1">WhatsApp <?php echo $tsite ?><span>Enviar mensagem</span></a>
                                     </li>
 <?php } ?>
 <?php if ($url_4 == true) { ?>
@@ -163,7 +163,7 @@
                                     </li>
 <?php if ($dados_cidade_telefone_2 == true) { ?>
                                     <li>
-                                        <a href="<?php echo "http://api.whatsapp.com/send?1=pt_BR&phone=".$dados_cidade_telefone_2_whatsapp."&text=Quero falar com a " . $tsite . "\"" ?>" target="_blank" class="cnt-li-1">WhatsApp <?php echo $tsite ?><span>Enviar mensagem</span></a>
+                                        <a href="<?php echo "http://api.whatsapp.com/send?1=pt_BR&phone=55".$dados_cidade_telefone_2_whatsapp."&text=Quero falar com a " . $tsite . "\"" ?>" target="_blank" class="cnt-li-1">WhatsApp <?php echo $tsite ?><span>Enviar mensagem</span></a>
                                     </li>
 <?php } ?>
 <?php if ($url_4 == true) { ?>
